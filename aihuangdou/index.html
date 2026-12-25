@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai黄豆官网_智能黄豆品控与豆制品方案_AI黄豆数字农业平台</title>
+<meta name="description" content="ai黄豆官网提供智能黄豆分级、AI品控与豆制品全链路数字化方案，覆盖东北非转基因黄豆产地溯源、仓储监测与品牌豆乳供应。">
+<meta name="keywords" content="ai黄豆,智能黄豆品控,黄豆数字化,AI大豆分级,豆制品供应链">
+<meta name="theme-color" content="#1f5d43">
+<link rel="canonical" href="https://www.aihuangdou.example/">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"ai黄豆",
+  "alternateName":"ai黄豆官网",
+  "url":"https://www.aihuangdou.example/",
+  "description":"ai黄豆是以机器视觉与数据模型服务黄豆分级、品控和豆制品供应链的智能农业平台。",
+  "foundingDate":"2019",
+  "areaServed":"中国",
+  "knowsAbout":["黄豆分级","智能黄豆品控","豆制品供应链","大豆蛋白检测"],
+  "contactPoint":{"@type":"ContactPoint","telephone":"+86-451-8800-6621","contactType":"customer service","availableLanguage":"zh-CN"}
+}
+</script>
+<style>
+:root{
+  --brand:#1f5d43;
+  --brand-2:#2f8a63;
+  --accent:#d9a441;
+  --ink:#17211d;
+  --muted:#5c6b64;
+  --bg:#f3f6f4;
+  --card:#ffffff;
+  --line:#dbe4df;
+  --shadow:0 10px 30px rgba(23,33,29,.09);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,2.8vw,2rem);color:var(--brand)}
+h3{font-size:1.08rem}
+p{margin:0 0 1em;color:var(--muted)}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{padding:clamp(48px,7vw,88px) 0}
+section:nth-child(even){background:#eaf1ed}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{
+  font-size:1.28rem;font-weight:800;color:var(--brand);letter-spacing:.5px;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(217,164,65,.22)}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav a{padding:.35rem .1rem;border-bottom:2px solid transparent;transition:.25s;color:#31413a}
+nav a:hover,nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.btn{
+  display:inline-block;padding:.62rem 1.15rem;border-radius:999px;font-weight:600;font-size:.92rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover,.btn-primary:focus-visible{background:#17493５;background:#164a35;transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,93,67,.28);outline:none}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--brand)}
+.btn-ghost:hover{background:#fff;border-color:var(--brand);transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;font-size:1.2rem;cursor:pointer;color:var(--brand)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#12402e 0%,#1f5d43 45%,#2f8a63 100%);
+  color:#fff;padding:clamp(64px,9vw,120px) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,164,65,.35),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:2}
+.hero h1{color:#fff}
+.hero p{color:rgba(255,255,255,.86);font-size:1.06rem;max-width:38em}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:.28rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:1px;margin-bottom:1rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.hero-cta .btn-primary{background:var(--accent);color:#1b1405}
+.hero-cta .btn-primary:hover{background:#e8b959}
+.hero-cta .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.hero-cta .btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.hero-figure img{border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.hero-stat{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.hero-stat b{display:block;font-size:1.5rem;color:var(--accent)}
+.hero-stat span{font-size:.82rem;color:rgba(255,255,255,.75)}
+
+/* section head */
+.sec-head{max-width:46rem;margin-bottom:2.2rem}
+.eyebrow{color:var(--brand-2);font-weight:700;letter-spacing:2px;font-size:.8rem;margin-bottom:.4rem}
+
+/* cards */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9d3c6}
+.card h3{margin-top:.4rem;color:var(--ink)}
+.card .num{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:1px}
+.card p{font-size:.94rem;margin-bottom:0}
+
+/* filter */
+.tokens{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.token{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:.88rem;cursor:pointer;color:#33443c;transition:.22s;font-family:inherit;
+}
+.token:hover{border-color:var(--brand-2)}
+.token.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.search-row input{
+  flex:1;min-width:220px;padding:.7rem 1rem;border-radius:12px;border:1px solid var(--line);
+  font-family:inherit;font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-row input:focus{outline:2px solid rgba(47,138,99,.4);border-color:var(--brand-2)}
+.empty{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--muted);background:#fff}
+
+/* product cards */
+.p-card{display:flex;flex-direction:column;overflow:hidden;padding:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:transform .28s,box-shadow .28s}
+.p-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.p-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.p-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.p-body h3{margin:0}
+.p-body p{font-size:.92rem;margin:0;flex:1}
+.p-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.4rem;font-size:.86rem;color:var(--muted)}
+.like{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .8rem;cursor:pointer;
+  font-size:.84rem;color:var(--brand);display:inline-flex;align-items:center;gap:.3rem;transition:.22s;font-family:inherit;
+}
+.like:hover{border-color:var(--brand-2);background:#f2f8f5}
+.like.on{background:#fdeee0;border-color:var(--accent);color:#8a5a0b}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 1.6rem 2.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:4px;top:.55rem;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.timeline time{font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:1px}
+.timeline h3{font-size:1.02rem;margin:.2rem 0 .3rem}
+.timeline p{font-size:.92rem;margin:0}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:1rem;
+  font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+  font-family:inherit;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .ico{color:var(--brand-2);transition:transform .25s;flex-shrink:0}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;font-size:.94rem;color:var(--muted)}
+.faq-item.open .faq-a{display:block}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);align-items:center}
+.contact form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;display:grid;gap:.8rem}
+.contact label{font-size:.86rem;font-weight:600;color:#33443c;display:grid;gap:.3rem}
+.contact input,.contact textarea{
+  width:100%;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;background:#fbfdfc;color:var(--ink);
+}
+.contact input:focus,.contact textarea:focus{outline:2px solid rgba(47,138,99,.35);border-color:var(--brand-2)}
+.form-note{font-size:.82rem;color:var(--muted)}
+
+/* footer */
+footer{background:#12342a;color:#cfe0d8;padding:56px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+footer a:hover{color:var(--accent)}
+footer p{color:#a8c0b5;font-size:.9rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;color:#8fa9a0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#12342a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  transition:.3s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.backtop{
+  position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(31,93,67,.35);
+  opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;text-align:left}
+  .hero-figure{order:-1;max-width:520px}
+}
+@media (max-width:768px){
+  .menu-toggle{display:block}
+  nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;box-shadow:0 14px 24px rgba(23,33,29,.08);
+  }
+  nav.open{max-height:340px}
+  nav ul{flex-direction:column;gap:0;padding:.4rem 5vw 1rem}
+  nav li{border-bottom:1px solid var(--line)}
+  nav a{display:block;padding:.85rem 0}
+  .grid-3,.grid-2,.contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stat{gap:1.1rem}
+  .nav-actions .btn-ghost{display:none}
+}
+@media (max-width:420px){
+  .logo{font-size:1.1rem}
+  .card{padding:1.2rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="dot"></span>ai黄豆</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#solutions">平台能力</a></li>
+        <li><a href="#products">方案与服务</a></li>
+        <li><a href="#news">行业动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作咨询</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="#news">最新动态</a>
+      <a class="btn btn-primary" href="#contact">预约演示</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">智能黄豆 · 数据驱动</span>
+        <h1 id="hero-title">ai黄豆官网：让每一粒黄豆都可分级、可追溯、可增值</h1>
+        <p>ai黄豆以机器视觉与蛋白检测模型为核心，为种植合作社、粮食贸易商与豆制品加工厂提供黄豆分级、仓储监测、供应链撮合的一体化数字服务。从东北黑土地的田间地头，到早餐桌上的一杯豆乳，ai黄豆把散落的品质信息沉淀为可信的数据资产。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">免费获取品控评估</a>
+          <a class="btn btn-ghost" href="#products">查看黄豆解决方案</a>
+        </div>
+        <div class="hero-stat">
+          <div><b>98.6%</b><span>黄豆分级准确率</span></div>
+          <div><b>1.2秒</b><span>单粒视觉识别耗时</span></div>
+          <div><b>36个</b><span>已接入主产区</span></div>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?auto=format&fit=crop&w=900&q=70" alt="ai黄豆智能分级产线上正在检测的大量黄豆颗粒">
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" aria-labelledby="solutions-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">PLATFORM CAPABILITY</div>
+        <h2 id="solutions-title">ai黄豆平台的四项核心能力</h2>
+        <p>黄豆的品质差异往往藏在粒形、色泽、虫蚀与蛋白含量里。ai黄豆把这些原本依靠经验判断的环节交给模型和传感器，让分级标准统一、仓储损耗下降、采购决策有据可依。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="num">01 / 视觉分级</div>
+          <h3>智能黄豆分级</h3>
+          <p>多光谱成像结合卷积模型，自动识别破瓣率、杂质率与饱满度，输出与收购标准一致的等级结果，替代人工抽检的模糊判断。</p>
+        </article>
+        <article class="card">
+          <div class="num">02 / 品质检测</div>
+          <h3>AI黄豆品质检测</h3>
+          <p>近红外光谱快速测定蛋白质与水分指标，单批黄豆检测时间从小时级压缩到分钟级，帮助加工厂提前锁定合格原料。</p>
+        </article>
+        <article class="card">
+          <div class="num">03 / 仓储监测</div>
+          <h3>黄豆仓储环境监测</h3>
+          <p>仓内温湿度、二氧化碳浓度实时上传，霉变风险提前预警，减少翻仓与熏蒸频次，让库存黄豆保持稳定品相。</p>
+        </article>
+        <article class="card">
+          <div class="num">04 / 产地溯源</div>
+          <h3>非转基因溯源档案</h3>
+          <p>为每一批黄豆生成唯一批次码，记录地块、收获时间、检测报告与流转节点，扫码即可查看从田间到工厂的完整路径。</p>
+        </article>
+        <article class="card">
+          <div class="num">05 / 供需撮合</div>
+          <h3>豆制品供应链对接</h3>
+          <p>采购需求与产区库存自动匹配，透明展示等级、价格区间与交货周期，缩短贸易商与加工厂之间的询价链路。</p>
+        </article>
+        <article class="card">
+          <div class="num">06 / 数据服务</div>
+          <h3>产区价格与产量洞察</h3>
+          <p>汇总多产区收购价与气象数据，形成周度行情简报，为种植户排产和贸易商备货提供可参考的判断依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">SOLUTIONS & SERVICES</div>
+        <h2 id="products-title">面向不同角色的ai黄豆方案</h2>
+        <p>不同环节对黄豆的关注点并不相同：合作社关心卖价与等级，加工厂关心蛋白含量与稳定性，豆制品品牌关心供应链是否可讲清。以下方案可按需组合筛选。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="搜索方案，例如：蛋白检测、溯源、仓储" aria-label="搜索黄豆解决方案">
+        <button class="btn btn-ghost" id="resetBtn" type="button">清除筛选</button>
+      </div>
+      <div class="tokens" id="tokens" role="group" aria-label="方案标签筛选">
+        <button class="token active" data-tag="all" type="button">全部</button>
+        <button class="token" data-tag="合作社" type="button">合作社</button>
+        <button class="token" data-tag="加工厂" type="button">加工厂</button>
+        <button class="token" data-tag="贸易" type="button">贸易商</button>
+        <button class="token" data-tag="品牌" type="button">豆制品品牌</button>
+      </div>
+
+      <div class="grid grid-2" id="productGrid">
+        <article class="p-card" data-tag="合作社" data-text="田间 田间地块 分级 合作社 采收">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=70" alt="ai黄豆田间地块采收与智能黄豆分级设备">
+          <div class="p-body">
+            <h3>田间采收分级站</h3>
+            <p>部署在产区收购点的轻量化分级设备，边测边入库，当天生成等级凭证，让种植合作社按质定价不再依赖口头议价。</p>
+            <div class="p-meta">
+              <span>合作社场景</span>
+              <button class="like" type="button" data-likes="126">👍 点赞 <b>126</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-card" data-tag="加工厂" data-text="蛋白 检测 加工厂 豆乳 蛋白含量">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=70" alt="ai黄豆蛋白检测实验室分析黄豆样品">
+          <div class="p-body">
+            <h3>豆制品原料检测台</h3>
+            <p>面向豆乳、豆腐与豆粕加工厂的进厂检测方案，快速输出蛋白、水分与杂质报告，避免批次质量波动影响成品口感。</p>
+            <div class="p-meta">
+              <span>加工厂场景</span>
+              <button class="like" type="button" data-likes="87">👍 点赞 <b>87</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-card" data-tag="贸易 加工厂" data-text="仓储 监测 贸易 库存 损耗">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=70" alt="ai黄豆智能仓储区内的黄豆库存与环境监测">
+          <div class="p-body">
+            <h3>智能仓储监测系统</h3>
+            <p>为贸易商的大型粮仓配置传感终端与风险看板，霉变与结露预警提前发出，减少库存黄豆的品质衰减损耗。</p>
+            <div class="p-meta">
+              <span>贸易与仓储</span>
+              <button class="like" type="button" data-likes="64">👍 点赞 <b>64</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-card" data-tag="品牌 贸易" data-text="溯源 扫码 品牌 产地 批次">
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=70" alt="ai黄豆产地溯源二维码与黄豆包装批次信息">
+          <div class="p-body">
+            <h3>产地溯源档案服务</h3>
+            <p>为豆制品品牌建立可公开查询的黄豆批次档案，消费者扫码即可了解产地、检测与加工信息，增强产品信任度。</p>
+            <div class="p-meta">
+              <span>品牌与零售</span>
+              <button class="like" type="button" data-likes="152">👍 点赞 <b>152</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-card" data-tag="贸易 品牌" data-text="撮合 供需 报价 供应链 贸易">
+          <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=70" alt="ai黄豆供需撮合平台展示黄豆行情报价">
+          <div class="p-body">
+            <h3>供需撮合与行情简报</h3>
+            <p>聚合产区库存与加工厂采购计划，按等级与蛋白区间自动匹配，附周度黄豆价格走势观察，降低询价沟通成本。</p>
+            <div class="p-meta">
+              <span>贸易撮合</span>
+              <button class="like" type="button" data-likes="43">👍 点赞 <b>43</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-card" data-tag="合作社 加工厂" data-text="非转基因 认证 品控 合作社 加工厂">
+          <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800&q=70" alt="ai黄豆非转基因黄豆品控认证与检测记录">
+          <div class="p-body">
+            <h3>非转基因品控托管</h3>
+            <p>由ai黄豆团队协助建立分级与检测流程，定期输出品控复盘报告，帮助合作社与加工厂稳定通过客户验厂标准。</p>
+            <div class="p-meta">
+              <span>品控托管</span>
+              <button class="like" type="button" data-likes="98">👍 点赞 <b>98</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">暂无匹配的黄豆方案，请更换关键词后重试。</p>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">INSIGHTS & NEWS</div>
+        <h2 id="news-title">ai黄豆观察：2026年黄豆产业的十条线索</h2>
+        <p>从产区分级标准统一，到豆制品品牌对原料透明度的要求提升，黄豆产业链正在被数据和标准重新组织。以下是ai黄豆团队整理的关键动态。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>2026年12月</time>
+          <h3>东北主产区完成新一轮分级口径统一</h3>
+          <p>多家收购主体采用统一的破瓣率与杂质判定规则，ai黄豆分级终端同步更新模型版本，跨主体比价变得更可行。</p>
+        </li>
+        <li>
+          <time>2026年11月</time>
+          <h3>高蛋白黄豆收购溢价扩大</h3>
+          <p>蛋白含量高于门槛的黄豆在加工厂端持续获得溢价，种植环节开始把蛋白指标纳入播种决策与施肥方案。</p>
+        </li>
+        <li>
+          <time>2026年10月</time>
+          <h3>豆乳品牌把溯源信息搬上包装</h3>
+          <p>越来越多豆制品品牌在包装上印制批次查询入口，消费者对非转基因产地信息的关注度明显上升。</p>
+        </li>
+        <li>
+          <time>2026年09月</time>
+          <h3>仓储监测成为贸易商降损重点</h3>
+          <p>黄豆库存周期拉长后，霉变与水分返潮带来的损耗被重新计算，仓内传感与预警系统进入常规配置。</p>
+        </li>
+        <li>
+          <time>2026年08月</time>
+          <h3>加工厂采购开始要求检测报告随货同行</h3>
+          <p>进厂检测数据与批次码绑定成为常见要求，缺少标准化检测记录的货源在议价环节处于被动。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">FAQ</div>
+        <h2 id="faq-title">关于ai黄豆的常见问题</h2>
+        <p>以下问题来自合作社、贸易商与加工厂在接入前的真实询问，点击标题可展开查看。</p>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" type="button" aria-expanded="true">
+          <span>ai黄豆的分级结果与传统人工抽检有什么不同？</span>
+          <span class="ico">＋</span>
+        </button>
+        <div class="faq-a">人工抽检依赖抽样代表性，批次内部差异容易被平均值掩盖。ai黄豆分级终端按设定比例全检，输出分布而非单一结论，破瓣、杂质与饱满度分别记录，结果可复现、可追溯。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>设备部署需要改造现有收购线吗？</span>
+          <span class="ico">＋</span>
+        </button>
+        <div class="faq-a">轻量化方案可直接接入现有输送与除尘环节，无需大范围停产改造。现场勘测后一般可在两到三日内完成安装与标定。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>蛋白检测数据能否用于客户验收？</span>
+          <span class="ico">＋</span>
+        </button>
+        <div class="faq-a">ai黄豆输出的是批次检测记录与趋势数据，建议与第三方检测报告配合使用。系统保留原始光谱与模型版本，便于复核与争议追溯。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>溯源档案可以授权给下游客户查看吗？</span>
+          <span class="ico">＋</span>
+        </button>
+        <div class="faq-a">可以。批次档案支持按角色开放不同字段，例如向零售端开放产地与检测摘要，向加工厂开放完整流转节点，权限在后台按需调整。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">CONTACT</div>
+          <h2 id="contact-title">与ai黄豆团队聊聊你的黄豆品控需求</h2>
+          <p>无论你管理数十吨的合作社库存，还是运营日处理量可观的豆制品加工线，我们都可以先用一次现场勘测和样本检测，给出可落地的方案建议。</p>
+          <p>服务区域覆盖东北、华北与黄淮海主要黄豆产区，支持远程方案沟通与样机试用。工作日 9:00–18:00 由专属顾问响应。</p>
+          <ul style="list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.5rem;font-size:.95rem;color:var(--muted)">
+            <li>服务热线：400-880-6621</li>
+            <li>合作邮箱：hello@aihuangdou.example</li>
+            <li>办公地址：黑龙江省哈尔滨市南岗区粮贸创新中心 12 层</li>
+          </ul>
+        </div>
+        <form id="contactForm" novalidate>
+          <label>称呼
+            <input type="text" name="name" placeholder="请输入您的姓名" required>
+          </label>
+          <label>联系方式
+            <input type="tel" name="phone" placeholder="手机或座机号码" required>
+          </label>
+          <label>需求说明
+            <textarea name="msg" rows="4" placeholder="例如：日处理黄豆 30 吨，希望提升进厂检测效率"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">提交咨询</button>
+          <p class="form-note">提交后我们将在两个工作日内与您联系，并附上一份黄豆品控评估表。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>ai黄豆</h3>
+        <p>以机器视觉与数据模型服务黄豆分级、品控与豆制品供应链，让黄豆品质从经验判断走向可验证的数据表达。</p>
+      </div>
+      <div>
+        <h3>平台能力</h3>
+        <ul>
+          <li><a href="#solutions">智能黄豆分级</a></li>
+          <li><a href="#solutions">AI品质检测</a></li>
+          <li><a href="#solutions">仓储环境监测</a></li>
+          <li><a href="#solutions">产地溯源档案</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>方案服务</h3>
+        <ul>
+          <li><a href="#products">田间采收分级站</a></li>
+          <li><a href="#products">原料检测台</a></li>
+          <li><a href="#products">供需撮合</a></li>
+          <li><a href="#products">品控托管</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解我们</h3>
+        <ul>
+          <li><a href="#news">行业动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">合作咨询</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ai黄豆官网 · 智能黄豆品控与豆制品供应链平台</span>
+      <span>服务于黄豆分级、非转基因溯源与豆制品原料管理</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 移动端导航折叠
+  var menuToggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('nav');
+  menuToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+    menuToggle.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      nav.classList.remove('open');
+      menuToggle.textContent='☰';
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 标签筛选 + 搜索
+  var tokens=document.getElementById('tokens');
+  var grid=document.getElementById('productGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.p-card'));
+  var searchInput=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var resetBtn=document.getElementById('resetBtn');
+  var activeTag='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tagOk=(activeTag==='all')||card.dataset.tag.indexOf(activeTag)>-1;
+      var text=(card.dataset.text+' '+card.textContent).toLowerCase();
+      var kwOk=!kw||text.indexOf(kw)>-1;
+      var show=tagOk&&kwOk;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.style.display=visible?'none':'block';
+  }
+
+  tokens.addEventListener('click',function(e){
+    var btn=e.target.closest('.token');
+    if(!btn)return;
+    tokens.querySelectorAll('.token').forEach(function(t){t.classList.remove('active');});
+    btn.classList.add('active');
+    activeTag=btn.dataset.tag;
+    applyFilter();
+    showToast('已筛选：'+btn.textContent);
+  });
+  searchInput.addEventListener('input',applyFilter);
+  resetBtn.addEventListener('click',function(){
+    searchInput.value='';
+    activeTag='all';
+    tokens.querySelectorAll('.token').forEach(function(t){t.classList.remove('active');});
+    tokens.querySelector('.token').classList.add('active');
+    applyFilter();
+    showToast('筛选条件已清除');
+  });
+
+  // 点赞
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('.like');
+    if(!btn)return;
+    var base=parseInt(btn.dataset.likes,10);
+    var num=btn.querySelector('b');
+    if(btn.classList.contains('on')){
+      btn.classList.remove('on');
+      num.textContent=base;
+    }else{
+      btn.classList.add('on');
+      num.textContent=base+1;
+      showToast('感谢认可，已记录你的点赞');
+    }
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // 表单反馈
+  var form=document.getElementById('contactForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.elements['name'].value.trim();
+    var phone=form.elements['phone'].value.trim();
+    if(!name||!phone){
+      showToast('请先填写称呼与联系方式');
+      return;
+    }
+    showToast('提交成功，ai黄豆顾问将尽快联系您');
+    form.reset();
+  });
+
+  // 回到顶部
+  var backtop=document.getElementById('backtop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>520){backtop.classList.add('show');}
+    else{backtop.classList.remove('show');}
+  },{passive:true});
+  backtop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
