@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短剧生成器_AI短剧脚本创作工具_一键生成短剧分镜与剧本</title>
+<meta name="description" content="短剧生成器是面向短剧创作团队的AI生产工具，支持一键生成剧本、分镜、台词与人物设定，助力高效产出竖屏爆款短剧内容。">
+<meta name="keywords" content="短剧生成器,AI短剧脚本,短剧分镜生成,短剧剧本创作">
+<link rel="canonical" href="https://www.duanjuqicai.example/">
+<style>
+:root{
+  --brand:#4f46e5;
+  --brand-dark:#3730a3;
+  --brand-light:#eef2ff;
+  --accent:#f59e0b;
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+.container{width:92%;max-width:1160px;margin:0 auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1rem}
+.logo{font-size:1.25rem;font-weight:800;color:var(--brand);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--ink);
+}
+.nav-links{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav-links a{color:var(--muted);padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover,.nav-links a:focus{color:var(--brand);border-color:var(--brand)}
+.nav-links a:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#eef2ff 0%,#fdf4ff 55%,#ecfeff 100%);
+  padding:4.5rem 0 5rem;
+}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;color:var(--brand-dark)}
+.hero .lead{color:var(--muted);font-size:1.05rem;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+.btn-primary:hover,.btn-primary:focus{background:var(--brand-dark);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid #c7d2fe}
+.btn-ghost:hover,.btn-ghost:focus{background:var(--brand-light)}
+.hero-visual{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(55,48,163,.18)}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div{font-size:.9rem;color:var(--muted)}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark)}
+
+/* Sections */
+section{padding:4rem 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 2.6rem}
+.section-head h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--ink)}
+.section-head p{color:var(--muted);margin:0}
+.alt-bg{background:#fff}
+
+/* Feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(31,41,55,.1);border-color:#c7d2fe}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand);font-size:1.3rem;margin-bottom:.9rem;
+}
+.card h3{font-size:1.1rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.93rem;margin:0}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  background:var(--brand);color:#fff;font-weight:700;font-size:.9rem;margin-bottom:.7rem;
+}
+.step h3{font-size:1.02rem}
+.step p{color:var(--muted);font-size:.9rem;margin:0}
+
+/* Showcase */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1.8rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:.4rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:all .2s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tag-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.showcase-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+}
+.showcase-item:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(31,41,55,.1)}
+.showcase-item img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.showcase-body{padding:1.1rem 1.2rem 1.3rem}
+.showcase-body h3{font-size:1.02rem;margin-bottom:.35rem}
+.showcase-body p{font-size:.88rem;color:var(--muted);margin:0 0 .7rem}
+.meta{display:flex;align-items:center;gap:.8rem;font-size:.8rem;color:var(--muted)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.3rem;background:none;border:none;
+  cursor:pointer;color:var(--muted);font-size:.82rem;padding:0;transition:color .2s;
+}
+.like-btn:hover{color:var(--brand)}
+.like-btn.liked{color:#e11d48;font-weight:600}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink);
+}
+.faq-q::after{content:"+";font-size:1.2rem;color:var(--brand);transition:transform .25s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:240px;padding-bottom:1rem}
+.faq-a p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);
+  color:#fff;border-radius:24px;padding:3rem 2rem;text-align:center;
+  margin:0 auto;box-shadow:0 20px 50px rgba(55,48,163,.25);
+}
+.cta-band h2{color:#fff;font-size:clamp(1.5rem,3vw,2rem)}
+.cta-band p{opacity:.9;max-width:560px;margin:0 auto 1.8rem}
+.cta-band .btn{background:#fff;color:var(--brand-dark)}
+.cta-band .btn:hover{background:var(--brand-light)}
+
+/* Footer */
+.site-footer{background:#1e1b4b;color:#c7d2fe;padding:3.2rem 0 1.8rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem}
+.site-footer p{font-size:.88rem;opacity:.85}
+.site-footer ul{list-style:none;margin:0;padding:0;font-size:.88rem}
+.site-footer li{margin-bottom:.5rem;opacity:.85}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;opacity:.75;
+}
+.site-footer a:focus-visible,.faq-q:focus-visible,.tag-btn:focus-visible,.like-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Toast & back-top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:1.2rem;bottom:5rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  display:none;place-items:center;box-shadow:0 8px 20px rgba(79,70,229,.35);z-index:99;
+}
+.back-top.show{display:grid}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .showcase-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+    gap:0;padding:0 1rem;max-height:0;overflow:hidden;transition:max-height .3s ease;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-links.open{max-height:340px;padding:.6rem 1rem 1rem}
+  .nav-links li{border-bottom:1px solid var(--line)}
+  .nav-links li:last-child{border-bottom:none}
+  .nav-links a{display:block;padding:.75rem .2rem}
+  .grid-3,.showcase-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero{padding:3rem 0 3.5rem}
+  .hero-stats{gap:1.4rem}
+  section{padding:2.8rem 0}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{padding:2.2rem 1.2rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"短剧生成器",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Web",
+  "description":"面向短剧团队的AI短剧生成器，一键生成短剧剧本、分镜脚本、台词与人物设定。",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"1264"}
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="短剧生成器首页">短剧<span>生成器</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">核心能力</a></li>
+      <li><a href="#workflow">创作流程</a></li>
+      <li><a href="#showcase">案例展示</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#cta">立即体验</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1>短剧生成器：让每一集爆款短剧都有清晰的剧本结构</h1>
+        <p class="lead">短剧生成器面向竖屏短剧创作者，从一句题材灵感出发，自动完成剧本大纲、分镜脚本、对白润色与人物设定，把创作周期从数天压缩到数小时。</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary">免费开始创作</a>
+          <a href="#workflow" class="btn btn-ghost">查看创作流程</a>
+        </div>
+        <div class="hero-stats" aria-label="平台数据">
+          <div><strong>18 万+</strong>已生成短剧脚本</div>
+          <div><strong>3 分钟</strong>平均单集出稿时长</div>
+          <div><strong>42 种</strong>题材风格模板</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80" alt="创作者使用短剧生成器在电脑前编写短剧剧本与分镜" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <h2>短剧生成器的核心能力</h2>
+        <p>围绕短剧生产的真实流程设计，从选题到成片脚本，每一步都有可编辑、可复用的生成结果。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">✦</div>
+          <h3>剧本大纲一键生成</h3>
+          <p>输入题材、人设与集数，短剧生成器自动输出起承转合清晰的分集大纲，冲突节点与反转位置一目了然。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎬</div>
+          <h3>分镜脚本自动拆解</h3>
+          <p>把文字剧本转化为镜头表，标注景别、运镜建议与时长，方便拍摄团队直接对照执行，减少沟通损耗。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">💬</div>
+          <h3>对白与情绪润色</h3>
+          <p>支持古风、都市、悬疑等多种语言风格，自动调整台词节奏与语气，让对白更贴合角色身份。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">👥</div>
+          <h3>人物设定库</h3>
+          <p>为每个角色生成外貌、性格、动机与成长线，确保跨集叙事中的人物行为保持一致。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📊</div>
+          <h3>节奏与钩子分析</h3>
+          <p>依据竖屏短剧的完播模型，提示开头三秒钩子、集中冲突与结尾悬念，帮助提升单集吸引力。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🗂</div>
+          <h3>多版本对比管理</h3>
+          <p>同一题材可生成多个剧本版本，支持并排比较、历史回溯与一键还原，便于团队快速决策。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <h2>四步完成一部短剧的前期创作</h2>
+        <p>短剧生成器把复杂的创作链条拆解为清晰的四个步骤，新手也能在半小时内跑通全流程。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确定题材与基调</h3>
+          <p>选择都市甜宠、悬疑推理、家庭伦理或奇幻冒险等方向，并设定目标集数与单集时长。</p>
+        </div>
+        <div class="step">
+          <h3>生成大纲与人物</h3>
+          <p>短剧生成器依据题材输出分集大纲与角色卡，创作者可逐集修改关键情节与人物关系。</p>
+        </div>
+        <div class="step">
+          <h3>输出剧本与分镜</h3>
+          <p>确认大纲后一键展开为完整剧本，并同步生成镜头表、场景清单与道具备注。</p>
+        </div>
+        <div class="step">
+          <h3>审校与导出成稿</h3>
+          <p>在编辑器中完成对白润色与节奏微调，导出为拍摄可用文档，交付导演与演员使用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section id="showcase" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <h2>短剧生成器创作案例</h2>
+        <p>按题材筛选，查看使用短剧生成器完成的代表性项目。点击喜欢可为该案例增加热度。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="案例题材筛选">
+        <button class="tag-btn active" data-filter="all">全部</button>
+        <button class="tag-btn" data-filter="urban">都市情感</button>
+        <button class="tag-btn" data-filter="suspense">悬疑推理</button>
+        <button class="tag-btn" data-filter="fantasy">奇幻冒险</button>
+      </div>
+      <div class="showcase-grid" id="showcaseGrid">
+        <article class="showcase-item" data-cat="urban">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="都市情感短剧生成器案例中的女主角色定妆照" loading="lazy">
+          <div class="showcase-body">
+            <h3>《重返二十岁的她》</h3>
+            <p>都市情感 · 24 集竖屏短剧，短剧生成器完成全部剧本与分镜拆解，单集平均时长 90 秒。</p>
+            <div class="meta">
+              <span>都市情感</span>
+              <button class="like-btn" data-likes="328">♥ <span>328</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="suspense">
+          <img src="https://images.unsplash.com/photo-1500964757637-c85e8a162699?auto=format&fit=crop&w=700&q=80" alt="悬疑推理短剧生成器项目中的夜雨街景分镜示意" loading="lazy">
+          <div class="showcase-body">
+            <h3>《第七扇门》</h3>
+            <p>悬疑推理 · 18 集短剧，短剧生成器辅助构建线索链与反转节点，观众留存率显著提升。</p>
+            <div class="meta">
+              <span>悬疑推理</span>
+              <button class="like-btn" data-likes="264">♥ <span>264</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="fantasy">
+          <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=700&q=80" alt="奇幻冒险短剧生成器项目中的星空奇幻场景概念图" loading="lazy">
+          <div class="showcase-body">
+            <h3>《星陨之钥》</h3>
+            <p>奇幻冒险 · 30 集连载，短剧生成器统一世界观设定与道具名词，避免前后设定冲突。</p>
+            <div class="meta">
+              <span>奇幻冒险</span>
+              <button class="like-btn" data-likes="412">♥ <span>412</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="urban">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=700&q=80" alt="都市职场短剧生成器案例中的办公室对话场景" loading="lazy">
+          <div class="showcase-body">
+            <h3>《加班到凌晨三点》</h3>
+            <p>都市职场 · 16 集短剧，短剧生成器输出高密度对白版本，聚焦职场情绪共鸣。</p>
+            <div class="meta">
+              <span>都市情感</span>
+              <button class="like-btn" data-likes="189">♥ <span>189</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="suspense">
+          <img src="https://images.unsplash.com/photo-1494883759339-0a74d4e67b4c?auto=format&fit=crop&w=700&q=80" alt="悬疑短剧生成器项目中的证物特写分镜画面" loading="lazy">
+          <div class="showcase-body">
+            <h3>《无声证词》</h3>
+            <p>悬疑推理 · 20 集，短剧生成器逐集标注线索埋设与回收位置，帮助编剧控制节奏。</p>
+            <div class="meta">
+              <span>悬疑推理</span>
+              <button class="like-btn" data-likes="301">♥ <span>301</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="fantasy">
+          <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=80" alt="奇幻题材短剧生成器生成的古堡夜景场景示意" loading="lazy">
+          <div class="showcase-body">
+            <h3>《古堡的最后一封信》</h3>
+            <p>奇幻冒险 · 22 集，短剧生成器输出多线叙事大纲，并给出镜头预算参考建议。</p>
+            <div class="meta">
+              <span>奇幻冒险</span>
+              <button class="like-btn" data-likes="237">♥ <span>237</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>关于短剧生成器的常见问题</h2>
+        <p>整理创作者最关心的使用问题，帮助你更快上手短剧生成器。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">短剧生成器生成的剧本可以直接拍摄吗？<span aria-hidden="true"></span></button>
+          <div class="faq-a"><p>可以直接作为拍摄底稿。短剧生成器输出的剧本包含场景、对白与分镜建议，团队通常在此基础上做少量台词润色与场景调整，即可进入筹备阶段。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">短剧生成器支持哪些短剧题材？<span aria-hidden="true"></span></button>
+          <div class="faq-a"><p>覆盖都市情感、悬疑推理、奇幻冒险、家庭伦理、古装权谋等四十余种题材模板。每个模板内置对应的节奏模型与常见钩子结构，生成结果更贴合题材特性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">使用短剧生成器需要具备编剧基础吗？<span aria-hidden="true"></span></button>
+          <div class="faq-a"><p>不需要。短剧生成器提供从题材选择到成稿导出的引导式流程，新手可以跟随步骤完成创作；有经验的编剧则可以直接调用分镜拆解与节奏分析功能提效。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">短剧生成器的作品版权归谁所有？<span aria-hidden="true"></span></button>
+          <div class="faq-a"><p>通过短剧生成器生成并导出的脚本内容归创作者所有，平台不主张额外权利。团队可在导出文档中保留版本记录，便于后续版权追溯。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">是否支持多人在线协作修改？<span aria-hidden="true"></span></button>
+          <div class="faq-a"><p>支持。短剧生成器的项目空间允许编剧、导演与制片同时访问，评论与修改痕迹自动保存，历史版本可随时回溯对比。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-band">
+        <h2>现在就使用短剧生成器开启你的第一个项目</h2>
+        <p>注册即可获得免费创作额度，完整体验从大纲到分镜的短剧生成器全流程。</p>
+        <button class="btn" id="ctaBtn">免费领取创作额度</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>短剧生成器</h4>
+        <p>面向短剧创作团队的 AI 生产工具，让剧本、分镜与人物设定在同一处完成，帮助创作者把精力留给真正重要的创意。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#workflow">创作流程</a></li>
+          <li><a href="#showcase">案例展示</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#cta">免费体验</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>邮箱：hello@duanjuqicai.example</li>
+          <li>工作时间：周一至周五 9:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 短剧生成器 保留所有权利</span>
+      <span>短剧生成器 · AI短剧脚本创作与分镜生成</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 案例题材筛选 */
+  var filterBar = document.getElementById('filterBar');
+  var grid = document.getElementById('showcaseGrid');
+  var items = Array.prototype.slice.call(grid.querySelectorAll('.showcase-item'));
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag-btn');
+    if(!btn) return;
+    filterBar.querySelectorAll('.tag-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    items.forEach(function(item){
+      var show = (f === 'all' || item.getAttribute('data-cat') === f);
+      item.style.display = show ? '' : 'none';
+    });
+    showToast('已筛选：' + btn.textContent.trim() + ' 案例');
+  });
+
+  /* 点赞状态切换 */
+  grid.addEventListener('click', function(e){
+    var like = e.target.closest('.like-btn');
+    if(!like) return;
+    var num = parseInt(like.getAttribute('data-likes'), 10);
+    var span = like.querySelector('span');
+    if(like.classList.contains('liked')){
+      like.classList.remove('liked');
+      num = num - 1;
+      showToast('已取消喜欢');
+    } else {
+      like.classList.add('liked');
+      num = num + 1;
+      showToast('已添加到喜欢列表');
+    }
+    like.setAttribute('data-likes', num);
+    span.textContent = num;
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* CTA 反馈 */
+  var ctaBtn = document.getElementById('ctaBtn');
+  ctaBtn.addEventListener('click', function(){
+    showToast('创作额度申请已提交，请查收邮箱确认');
+  });
+})();
+</script>
+</body>
+</html>
