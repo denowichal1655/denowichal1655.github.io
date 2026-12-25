@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家族内互换目录_家族内部信息互换目录_家族成员资源互换目录</title>
+<meta name="description" content="家族内互换目录是面向家族组织的信息互换与资源对接目录平台，收录家族成员互助清单、互换事项与目录查询工具，助力家族内部高效协作。">
+<meta name="keywords" content="家族内互换目录,家族内部信息互换目录,家族成员资源互换目录">
+<link rel="canonical" href="https://example.org/jiazu-huhuan-mulu">
+<style>
+:root{
+  --brand:#2f6f6a;
+  --brand-dark:#1f4f4b;
+  --brand-light:#8fd0c9;
+  --accent:#d98a4a;
+  --accent-soft:#f6e0cb;
+  --ink:#1c2a2a;
+  --ink-soft:#4a5c5b;
+  --line:#d9e4e2;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(31,79,75,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .25vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-light);color:#0e2120}
+
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,248,247,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:clamp(1.05rem,1.4vw,1.35rem);font-weight:800;color:var(--brand-dark);
+  letter-spacing:.02em;
+}
+.logo-mark{
+  width:2.1rem;height:2.1rem;flex:0 0 auto;
+  border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--card);color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;
+}
+.nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:inline-block;padding:.4rem .78rem;border-radius:999px;font-weight:600;
+  color:var(--ink-soft);font-size:.93rem;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--accent-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 420px at 12% -10%,rgba(143,208,201,.45),transparent 62%),
+    radial-gradient(900px 420px at 92% 0%,rgba(246,224,203,.75),transparent 60%),
+    linear-gradient(180deg,#eef6f5,#f4f8f7);
+  padding:clamp(2.4rem,5vw,4.4rem) 0 clamp(2.2rem,4vw,3.4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);
+  padding:.28rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.04em;
+}
+.hero h1{
+  font-size:clamp(1.8rem,1.1rem + 2.6vw,3rem);
+  line-height:1.25;margin:.9rem 0 .7rem;letter-spacing:.01em;
+}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--ink-soft);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;
+  border-radius:999px;padding:.7rem 1.35rem;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,111,106,.28)}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-dark)}
+.btn-ghost:hover{background:var(--accent-soft);text-decoration:none;transform:translateY(-2px)}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #fff;
+  background:#fff;
+}
+.hero-figure figcaption{
+  font-size:.82rem;color:var(--ink-soft);padding:.6rem .9rem;background:#fff;border-top:1px solid var(--line);
+}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.4rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.75rem .5rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.15rem,1rem + .8vw,1.6rem);color:var(--brand-dark)}
+.stat small{color:var(--ink-soft);font-size:.78rem}
+
+/* Section shell */
+section{padding:clamp(2.2rem,4vw,3.8rem) 0}
+.section-head{max-width:70ch;margin-bottom:1.6rem}
+.section-head h2{
+  font-size:clamp(1.35rem,.95rem + 1.5vw,2.05rem);line-height:1.3;margin:.2rem 0 .5rem;
+}
+.section-head h2::after{
+  content:"";display:block;width:62px;height:4px;border-radius:4px;margin-top:.65rem;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+}
+.section-head p{color:var(--ink-soft);margin:.4rem 0 0}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+
+/* Cards */
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.15rem;box-shadow:0 2px 10px rgba(31,79,75,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-light)}
+.card h3{margin:.1rem 0 0;font-size:1.08rem;line-height:1.4}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.card .icon{
+  width:2.4rem;height:2.4rem;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(47,111,106,.14),rgba(217,138,74,.16));
+  color:var(--brand-dark);font-size:1.1rem;flex:0 0 auto;
+}
+
+/* Filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.2rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.35rem .35rem .35rem .9rem;flex:1 1 260px;min-width:220px;
+}
+.search-box input{
+  border:0;background:transparent;flex:1;padding:.4rem 0;font-size:.95rem;color:var(--ink);outline:none;
+}
+.search-box button{
+  border:0;border-radius:999px;background:var(--brand);color:#fff;padding:.5rem 1rem;
+  font-weight:700;cursor:pointer;font-size:.88rem;
+}
+.search-box button:hover{background:var(--brand-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.35rem .9rem;font-size:.86rem;font-weight:600;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* Directory entries */
+.entry-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.entry{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;display:grid;gap:.6rem;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.entry:hover{border-color:var(--brand-light);box-shadow:var(--shadow);transform:translateY(-3px)}
+.entry-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.tag{
+  font-size:.76rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;
+  background:var(--accent-soft);color:#8a4d17;
+}
+.tag.b{background:rgba(47,111,106,.13);color:var(--brand-dark)}
+.entry h3{margin:0;font-size:1.05rem}
+.entry p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.entry-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.2rem}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.32rem .8rem;font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);background:#f0f8f7}
+.act.liked{background:#fdeee3;border-color:var(--accent);color:#b05c1d}
+.act.saved{background:rgba(47,111,106,.12);border-color:var(--brand);color:var(--brand-dark)}
+.meta-time{font-size:.78rem;color:#7b8c8b;margin-left:auto}
+.entry[hidden]{display:none}
+.empty-note{
+  display:none;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:1.6rem;font-size:.94rem;
+}
+.empty-note.show{display:block}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  position:relative;
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-weight:800;font-size:.9rem;margin-bottom:.6rem;
+}
+.step h3{margin:0 0 .35rem;font-size:1.02rem}
+.step p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+.split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.split figcaption{font-size:.82rem;color:var(--ink-soft);padding:.6rem .9rem;border-top:1px solid var(--line)}
+.split h2{font-size:clamp(1.3rem,.95rem + 1.4vw,1.95rem);line-height:1.32;margin:.2rem 0 .7rem}
+.split p{color:var(--ink-soft)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+.check-list li{position:relative;padding-left:1.7rem;color:var(--ink-soft);font-size:.95rem}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:#fff;background:var(--brand);
+  width:1.15rem;height:1.15rem;border-radius:50%;font-size:.72rem;display:grid;place-items:center;
+}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.qa{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.qa button{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.1rem;cursor:pointer;
+  font-size:1rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.qa button:hover{background:#f3faf9}
+.qa button .arrow{transition:transform .25s;color:var(--brand)}
+.qa.open button .arrow{transform:rotate(180deg)}
+.qa .answer{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.qa.open .answer{max-height:340px;padding-bottom:1.05rem}
+.qa .answer p{margin:0;color:var(--ink-soft);font-size:.94rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand) 55%,#3f8b83);
+  color:#eaf6f4;border-radius:20px;padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem;align-items:center;
+}
+.cta-band h2{margin:.2rem 0 .6rem;font-size:clamp(1.3rem,1rem + 1.3vw,1.9rem);color:#fff}
+.cta-band p{margin:0;color:#cee7e4;font-size:.96rem}
+.cta-band .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.cta-band .btn-primary:hover{background:var(--accent-soft)}
+
+/* Footer */
+footer{background:#14322f;color:#b9d5d1;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer p,footer li{font-size:.9rem;color:#a9c7c3}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+footer a{color:#d7ece9}
+footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.83rem;color:#8fb0ac;
+}
+
+/* Toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.4rem);
+  background:#12302d;color:#eaf6f4;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:2.7rem;height:2.7rem;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-dark);font-size:1.05rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(.8rem);transition:opacity .25s,transform .25s;z-index:80;
+}
+.to-top.show{opacity:1;transform:translateY(0)}
+.to-top:hover{background:var(--brand);color:#fff}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;background:rgba(16,42,40,.55);display:none;place-items:center;padding:1rem;z-index:100;
+}
+.modal.show{display:grid}
+.modal-card{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.4rem 1.4rem 1.2rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:88vh;overflow:auto;
+}
+.modal-card h2{margin:.2rem 0 .6rem;font-size:1.2rem}
+.modal-card p{margin:0 0 .6rem;color:var(--ink-soft);font-size:.94rem}
+.modal-card ul{margin:0 0 .8rem;padding-left:1.2rem;color:var(--ink-soft);font-size:.93rem}
+.modal-close{
+  float:right;border:0;background:#f0f5f4;color:var(--ink-soft);border-radius:50%;
+  width:2rem;height:2rem;cursor:pointer;font-size:1rem;line-height:1;
+}
+.modal-close:hover{background:var(--accent-soft);color:#8a4d17}
+.form-row{display:grid;gap:.6rem;margin-top:.6rem}
+.form-row input,.form-row textarea{
+  border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-family:inherit;font-size:.93rem;
+  color:var(--ink);background:#fbfdfd;width:100%;
+}
+.form-row textarea{min-height:92px;resize:vertical}
+.form-row input:focus,.form-row textarea:focus{border-color:var(--brand);outline:none}
+.modal-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .split{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{width:100%;order:3}
+  .nav ul{
+    display:none;flex-direction:column;gap:.2rem;padding:.6rem;margin-top:.4rem;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .nav.open ul{display:flex}
+  .header-inner{flex-wrap:wrap}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .meta-time{margin-left:0;width:100%}
+}
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"家族内互换目录",
+      "url":"https://example.org/jiazu-huhuan-mulu",
+      "description":"家族内互换目录是面向家族组织的信息互换与资源对接目录平台，收录家族成员互助清单、互换事项与目录查询工具。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"家族内互换目录",
+      "url":"https://example.org/jiazu-huhuan-mulu",
+      "description":"专注家族内部信息互换与资源对接的目录服务品牌。"
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="家族内互换目录 首页">
+      <span class="logo-mark" aria-hidden="true">族</span>
+      <span>家族内互换目录</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#features">目录价值</a></li>
+        <li><a href="#directory">互换清单</a></li>
+        <li><a href="#steps">使用流程</a></li>
+        <li><a href="#scene">场景解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入目录</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">家族协作 · 信息互通 · 目录化沉淀</span>
+        <h1>家族内互换目录：让<span>家族内部的信息互换</span>有据可查、有序可循</h1>
+        <p>家族内互换目录把散落在群聊、口头约定与纸质笔记本里的成员互助事项，整理成可检索、可跟踪、可复用的结构化清单。无论是技能协作、物品借用、经验传授还是事务代办，都能在这里找到对应的互换条目与对接入口。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#directory">浏览互换清单</a>
+          <a class="btn btn-ghost" href="#join">提交目录条目</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>8</b><small>类互换主题</small></div>
+          <div class="stat"><b>126</b><small>条在册条目</small></div>
+          <div class="stat"><b>4.8</b><small>成员协作满意度</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=70" alt="家族成员围坐交流，共同整理家族内互换目录中的互助条目" width="1000" height="700" loading="eager">
+        <figcaption>家族成员围坐整理互换条目，把口头互助沉淀成可查阅的家族内互换目录。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Directory Value</span>
+        <h2 id="features-title">为什么要建立家族内互换目录</h2>
+        <p>一个家族的协作能力，往往取决于信息是否留得下、找得到、对得上。家族内互换目录解决的正是这三件事：把成员手中有价值的信息集中登记，把互换需求与供给按主题归类，把每一次对接记录成可追溯的条目。</p>
+      </div>
+      <div class="grid-auto">
+        <article class="card">
+          <span class="icon" aria-hidden="true">◎</span>
+          <h3>信息集中，不再翻聊天记录</h3>
+          <p>家族群里一条消息常常几小时就被刷走。目录化登记后，家族成员资源互换目录中的每一条事项都有独立编号与标签，输入关键词即可定位。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">⇄</span>
+          <h3>供需对接，减少重复沟通</h3>
+          <p>家族内部信息互换目录同时呈现「谁有」与「谁要」，成员不必逐个私聊确认，直接查看条目详情即可判断是否匹配，沟通成本明显下降。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">◷</span>
+          <h3>事务留痕，便于后续复用</h3>
+          <p>每一次互换完成后会沉淀为历史记录，包含时间、参与成员与结果说明。当相似需求再次出现，可直接调用旧条目，避免重复投入精力。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">✦</span>
+          <h3>照顾长辈，界面简洁可读</h3>
+          <p>目录页面采用大字号、高对比配色与清晰的层级标签，长辈成员也能独立完成查询与提交，降低家族内部信息互换目录的使用门槛。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">◈</span>
+          <h3>分类清晰，主题边界明确</h3>
+          <p>从技能支援、物品借用、经验分享到事务代办，每类条目都有对应的填写字段与审核要点，家族成员资源互换目录的条目质量得以稳定保持。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">⚑</span>
+          <h3>成员互信，规则公开透明</h3>
+          <p>目录同时公示互换原则、保密约定与撤销方式。规则写在明处，家族内互换目录才能真正成为成员愿意使用的协作工具。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="directory" aria-labelledby="directory-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Swap List</span>
+        <h2 id="directory-title">家族内互换目录 · 在册互换清单</h2>
+        <p>以下条目按主题分类登记，可按关键词搜索或点击标签筛选。搜索结果即时呈现，若输入内容未匹配到条目，页面会给出明确提示。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" class="visually-hidden" hidden>搜索家族内互换目录条目</label>
+          <input id="searchInput" type="search" placeholder="搜索条目，如：家电维修、祖宅钥匙、书法教学…" autocomplete="off">
+          <button id="searchBtn" type="button">搜索</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="条目分类筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="技能">技能</button>
+          <button class="chip" data-cat="物品">物品</button>
+          <button class="chip" data-cat="经验">经验</button>
+          <button class="chip" data-cat="事务">事务</button>
+        </div>
+      </div>
+
+      <ul class="entry-list" id="entryList">
+        <li class="entry" data-cat="技能" data-keywords="维修 家电 电路 工具">
+          <div class="entry-top">
+            <span class="tag b">技能</span><span class="tag">互换编号 JZ-011</span>
+            <span class="meta-time">登记于 2026-11-28</span>
+          </div>
+          <h3>家电与老式电路检修互助</h3>
+          <p>家族中掌握电路检修的成员可提供上门查看服务，交换条件为协助整理旧物或代购配件。适合老宅线路改造前的排查阶段，条目内注明可提供工具清单。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">24</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+        <li class="entry" data-cat="物品" data-keywords="祖宅 钥匙 门锁 老宅">
+          <div class="entry-top">
+            <span class="tag b">物品</span><span class="tag">互换编号 JZ-024</span>
+            <span class="meta-time">登记于 2026-11-26</span>
+          </div>
+          <h3>祖宅备用钥匙托管互换</h3>
+          <p>多条分支成员共同维护祖宅门锁，现阶段采用钥匙托管互换：由常住附近的成员保管备用钥匙，其他成员提供日常巡检或修缮协助作为交换。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">17</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+        <li class="entry" data-cat="经验" data-keywords="书法 教学 孩童 课程">
+          <div class="entry-top">
+            <span class="tag b">经验</span><span class="tag">互换编号 JZ-037</span>
+            <span class="meta-time">登记于 2026-11-24</span>
+          </div>
+          <h3>书法启蒙课程交换英语陪练</h3>
+          <p>具备书法教学经验的成员提供每周一次孩童书法启蒙课，交换内容为对方提供英语口语陪练时段。双方以季度为周期评估效果，并在目录中更新状态。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">31</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+        <li class="entry" data-cat="事务" data-keywords="代办 医院 挂号 陪同">
+          <div class="entry-top">
+            <span class="tag b">事务</span><span class="tag">互换编号 JZ-045</span>
+            <span class="meta-time">登记于 2026-11-21</span>
+          </div>
+          <h3>门诊陪同与挂号事务代办</h3>
+          <p>为行动不便的长辈成员提供门诊陪同、挂号取号与报告代取服务，交换条件为代为照看家中绿植或协助采购生活物资。家族内互换目录中按周更新可约时段。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">42</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+        <li class="entry" data-cat="物品" data-keywords="摄影 相机 录像 活动">
+          <div class="entry-top">
+            <span class="tag b">物品</span><span class="tag">互换编号 JZ-052</span>
+            <span class="meta-time">登记于 2026-11-19</span>
+          </div>
+          <h3>家族活动摄影器材借用</h3>
+          <p>成员可出借相机与稳定器，用于家族聚会与纪念活动拍摄，交换条件为归还时交付整理后的照片与视频素材，或协助后期剪辑。借用前需在目录中确认档期。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">19</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+        <li class="entry" data-cat="技能" data-keywords="辅导 作业 数学 陪伴">
+          <div class="entry-top">
+            <span class="tag b">技能</span><span class="tag">互换编号 JZ-063</span>
+            <span class="meta-time">登记于 2026-11-16</span>
+          </div>
+          <h3>课业辅导与作业陪伴互换</h3>
+          <p>高年级成员为低年级成员提供课业答疑，交换条件为协助整理家族档案或参与目录条目录入。条目内注明可辅导学科与每周可投入时长，便于匹配。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">28</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+        <li class="entry" data-cat="经验" data-keywords="族谱 档案 记录 整理">
+          <div class="entry-top">
+            <span class="tag b">经验</span><span class="tag">互换编号 JZ-071</span>
+            <span class="meta-time">登记于 2026-11-14</span>
+          </div>
+          <h3>族谱资料整理与影像修复互换</h3>
+          <p>成员提供老照片扫描与影像修复经验，交换内容为协助整理族谱电子表格或核对分支成员信息。整理成果统一归入家族内互换目录的资料条目。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">36</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+        <li class="entry" data-cat="事务" data-keywords="搬家 车辆 搬运 协助">
+          <div class="entry-top">
+            <span class="tag b">事务</span><span class="tag">互换编号 JZ-084</span>
+            <span class="meta-time">登记于 2026-11-11</span>
+          </div>
+          <h3>搬家搬运与车辆调度协助</h3>
+          <p>成员可提供小型车辆与搬运协助，交换条件为在目录中为对方登记一条技能供给，或协助后续搬家事宜。条目中标注可承接时段与载重限制。</p>
+          <div class="entry-actions">
+            <button class="act like" type="button">♡ 有用 <span class="count">22</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">⧉ 复制链接</button>
+          </div>
+        </li>
+      </ul>
+      <p class="empty-note" id="emptyNote">未找到匹配的互换条目，请更换关键词，或点击「提交目录条目」登记新的家族内部信息互换需求。</p>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">How It Works</span>
+        <h2 id="steps-title">使用家族内互换目录的四个步骤</h2>
+        <p>流程设计以低门槛为原则，成员无需复杂培训即可完成登记、检索与对接。每一步都在页面内留有明确的状态提示，确保互换过程可回看。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>明确互换内容</h3>
+          <p>先想清楚自己能提供什么、希望换回什么。家族内部信息互换目录要求双方都填写可验证的事项描述，避免只写「互相帮忙」这类模糊表述。</p>
+        </article>
+        <article class="step">
+          <h3>选择主题并登记</h3>
+          <p>在技能、物品、经验、事务四类主题中选择最贴近的一项，填写可投入时间、使用条件与联系方式，提交后进入家族管理员审核队列。</p>
+        </article>
+        <article class="step">
+          <h3>检索与匹配</h3>
+          <p>其他成员通过关键词搜索或标签筛选查看家族成员资源互换目录，发现匹配条目后点击收藏或在条目下方标记「有用」，系统记录互动痕迹。</p>
+        </article>
+        <article class="step">
+          <h3>完成并归档</h3>
+          <p>双方在线下完成互换后，回到目录更新条目状态为「已完成」，并补充一句结果说明。归档记录将成为后续相似事项的参考依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scene" aria-labelledby="scene-title">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Scene Analysis</span>
+        <h2 id="scene-title">三类常见场景，读懂家族内互换目录的真实用法</h2>
+        <p>互换目录并不是一个抽象的登记系统，它对应的是家族日常中反复出现的真实场景。场景不同，条目的字段侧重也不同，这也是本目录坚持按主题分类的原因。</p>
+        <ul class="check-list">
+          <li><strong>节日团聚筹备：</strong>聚餐布置、车辆接送、摄影记录常在同一时段集中出现，目录可提前两周开放登记，避免临时找人。</li>
+          <li><strong>长辈照护安排：</strong>陪同就医、日常采买、处方代领等事项具有周期性与连续性，条目支持按周更新可约时段，减少反复确认。</li>
+          <li><strong>家族资料整理：</strong>族谱核对、老照片数字化、口述历史记录等工作适合多人分工，目录中的资料条目可标注进度与负责人。</li>
+        </ul>
+        <p>在这三类场景之外，家族成员资源互换目录还覆盖技能教学、器材借用与事务代办等延伸需求。主题越清晰，条目被检索到的概率越高，家族内互换目录的实际使用率也随之提升。</p>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=70" alt="家族成员一起翻阅资料并记录家族内互换目录的条目进度" width="900" height="620" loading="lazy">
+        <figcaption>家族成员在整理资料时同步更新互换条目进度，让目录保持可用状态。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于家族内互换目录的常见问题</h2>
+        <p>以下问题来自成员在实际登记与检索过程中提出的疑问，点击问题即可展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button type="button" aria-expanded="false">哪些内容适合登记进家族内互换目录？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="answer"><p>适合登记的内容通常具备两个特征：一是对家族成员有实际用途，二是可以通过互换形成闭环。例如技能支援、闲置物品借用、经验分享与事务代办都属于典型条目。涉及个人隐私或需要长期保管的重要物品，建议只登记对接方式而非细节信息。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">互换是否必须等价？出现争议怎么办？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="answer"><p>目录倡导的是「可接受」而非「绝对等价」。条目中可以写明期望的交换内容，也可以标注「不限，视情况协商」。若双方对互换结果存在分歧，可先暂停条目状态，由家族管理员协助说明，再决定是否继续或撤销登记。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">家族内部信息互换目录会公开成员信息吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="answer"><p>页面展示的是条目层面的信息，包括主题、互换内容与时段时间，具体联系方式仅在成员确认对接后由登记人自行提供。目录鼓励登记人使用家族内部通讯方式而非公开账号，以降低信息外泄风险。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">条目登记后还能修改或下架吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="answer"><p>可以。成员通过任意条目下方的联系方式提交变更说明，管理员会在一个工作日内处理。已完成或不再需要的条目建议及时下架，这样家族成员资源互换目录的检索结果才能保持准确，避免其他成员重复咨询。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">如何判断条目信息是否可信？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="answer"><p>查看条目中的登记时间、互换编号与互动数据，并结合历史归档记录判断。长期活跃、多次完成互换并留有结果说明的成员，其条目通常更成熟。家族内互换目录也鼓励在完成后补充一句实际体验，供后来者参考。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <span class="kicker" style="color:#ffd9b3">Join The Directory</span>
+          <h2>把你的互换条目写进家族内互换目录</h2>
+          <p>一次清晰的登记，可能换来十次顺畅的对接。填写表单或在条目下方点击「复制链接」分享给家族成员，都能让目录持续生长。</p>
+        </div>
+        <div style="display:grid;gap:.7rem">
+          <button class="btn btn-primary" id="openJoin" type="button">提交目录条目</button>
+          <button class="btn btn-ghost" id="copyPage" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>家族内互换目录</h3>
+        <p>一个围绕家族内部信息互换与资源对接的目录平台，以主题分类、条目留痕与成员互信为基础，帮助家族成员高效协作、长期沉淀。</p>
+        <p>家族成员资源互换目录 · 家族内部信息互换目录 · 家族协作清单</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">目录价值</a></li>
+          <li><a href="#directory">互换清单</a></li>
+          <li><a href="#steps">使用流程</a></li>
+          <li><a href="#scene">场景解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与更新</h3>
+        <ul>
+          <li>条目更新：每月 1 日与 15 日</li>
+          <li>审核时间：工作日 1 日内</li>
+          <li>栏目：技能 / 物品 / 经验 / 事务</li>
+          <li>最近修订：2026-12-03</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 家族内互换目录 · 家族内部协作信息平台</span>
+      <span>本页为家族内互换目录服务说明与条目展示页面</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<div class="modal" id="joinModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="closeJoin" type="button" aria-label="关闭弹窗">✕</button>
+    <h2 id="joinModalTitle">提交家族内互换目录条目</h2>
+    <p>填写以下信息后，家族管理员会在一个工作日内完成核对。请尽量写清互换内容与可投入时段。</p>
+    <form id="joinForm">
+      <div class="form-row">
+        <label for="joinTitle">条目名称</label>
+        <input id="joinTitle" type="text" placeholder="如：周末代取快递互换绿植照看" required>
+      </div>
+      <div class="form-row">
+        <label for="joinCat">主题分类</label>
+        <input id="joinCat" type="text" placeholder="技能 / 物品 / 经验 / 事务" required>
+      </div>
+      <div class="form-row">
+        <label for="joinDetail">互换说明</label>
+        <textarea id="joinDetail" placeholder="说明可提供的内容、期望换回的内容与时间安排" required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">提交登记</button>
+        <button class="btn btn-ghost" type="button" id="cancelJoin">暂不提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Filter & search */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var chips = document.getElementById('chips');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('#entryList .entry'));
+  var emptyNote = document.getElementById('emptyNote');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function(el){
+      var cat = el.getAttribute('data-cat');
+      var text = (el.textContent + ' ' + (el.getAttribute('data-keywords')||'')).toLowerCase();
+      var matchCat = (currentCat === 'all' || cat === currentCat);
+      var matchText = (!q || text.indexOf(q) !== -1);
+      var show = matchCat && matchText;
+      el.hidden = !show;
+      if(show) visible++;
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选目录条目');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+  chips.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    currentCat = btn.getAttribute('data-cat');
+    applyFilter();
+  });
+
+  /* Like / save / copy */
+  document.getElementById('entryList').addEventListener('click', function(e){
+    var btn = e.target.closest('.act');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var countEl = btn.querySelector('.count');
+      var n = parseInt(countEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent = n - 1;
+        btn.innerHTML = '♡ 有用 <span class="count">' + (n - 1) + '</span>';
+      } else {
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+        btn.innerHTML = '♥ 已标记 <span class="count">' + (n + 1) + '</span>';
+        showToast('感谢反馈，已记录你的有用标记');
+      }
+    } else if(btn.classList.contains('save')){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '条目已加入收藏' : '已取消收藏该条目');
+    } else if(btn.classList.contains('copy')){
+      var title = btn.closest('.entry').querySelector('h3').textContent;
+      var url = location.href.split('#')[0] + '#directory';
+      var done = function(){ showToast('已复制条目链接：' + title); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(title + ' ' + url).then(done).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        showToast('已复制条目链接：' + title);
+      }
+    }
+  });
+
+  /* Copy page */
+  document.getElementById('copyPage').addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('本页链接已复制，可分享给家族成员'); })
+        .catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('本页链接：' + url);
+    }
+  });
+
+  /* FAQ */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    var qa = btn.parentElement;
+    var open = qa.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* Join modal */
+  var joinModal = document.getElementById('joinModal');
+  var openJoin = document.getElementById('openJoin');
+  var closeJoin = document.getElementById('closeJoin');
+  var cancelJoin = document.getElementById('cancelJoin');
+  var joinForm = document.getElementById('joinForm');
+  function openModal(){
+    joinModal.classList.add('show');
+    joinModal.setAttribute('aria-hidden','false');
+    document.getElementById('joinTitle').focus();
+  }
+  function closeModal(){
+    joinModal.classList.remove('show');
+    joinModal.setAttribute('aria-hidden','true');
+  }
+  openJoin.addEventListener('click', openModal);
+  closeJoin.addEventListener('click', closeModal);
+  cancelJoin.addEventListener('click', closeModal);
+  joinModal.addEventListener('click', function(e){ if(e.target === joinModal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    joinForm.reset();
+    showToast('条目已提交，家族管理员将在一个工作日内核对');
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Active nav highlight */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  });
+  var observer = new IntersectionObserver(function(items){
+    items.forEach(function(it){
+      if(it.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.remove('active'); });
+        var idx = sections.indexOf(it.target);
+        if(idx > -1) navLinks[idx].classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(s){ if(s) observer.observe(s); });
+})();
+</script>
+</body>
+</html>
